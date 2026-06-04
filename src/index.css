@@ -1,0 +1,1611 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #e0faff;
+  background: #020617;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.08) 1px, transparent 1px), #020617;
+  background-size: 28px 28px;
+}
+
+#root {
+  height: 100svh;
+  overflow: hidden;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.app-shell > header,
+.app-shell > section {
+  flex: 0 0 auto;
+}
+
+.app-shell > main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.app-shell > main.list-screen {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+button {
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.title-stage,
+.intro-stage {
+  position: relative;
+}
+
+.title-stage::before,
+.intro-stage::before {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(34, 211, 238, 0.28), transparent 30%),
+    linear-gradient(135deg, rgba(236, 72, 153, 0.14), transparent 45%);
+  content: '';
+  inset: -24px;
+  opacity: 0.8;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.title-stage > *,
+.intro-stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+.core-display {
+  animation: float 3.2s ease-in-out infinite;
+  display: grid;
+  height: 190px;
+  margin: 28px auto 0;
+  place-items: center;
+  position: relative;
+  width: 190px;
+}
+
+.core-display-compact {
+  height: 132px;
+  margin: 0;
+  width: 132px;
+}
+
+.core-display-compact::before {
+  height: 68px;
+  width: 68px;
+}
+
+.core-display-compact .core-ring {
+  inset: 18px;
+}
+
+.core-display-compact .core-orbit {
+  inset: 34px;
+}
+
+.core-display::before {
+  background: radial-gradient(circle, #a5f3fc 0 12%, #22d3ee 13% 26%, #075985 27% 42%, transparent 43%);
+  border: 2px solid rgba(165, 243, 252, 0.72);
+  border-radius: 999px;
+  box-shadow:
+    0 0 28px rgba(34, 211, 238, 0.72),
+    inset 0 0 22px rgba(255, 255, 255, 0.36);
+  content: '';
+  height: 96px;
+  width: 96px;
+}
+
+.core-ring,
+.core-orbit {
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  border-radius: 999px;
+  inset: 24px;
+  position: absolute;
+}
+
+.core-ring {
+  animation: spin 10s linear infinite;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.core-orbit {
+  inset: 48px;
+}
+
+.core-orbit-one {
+  animation: spin 4s linear infinite;
+  transform: rotateX(62deg);
+}
+
+.core-orbit-two {
+  animation: spin 6s linear infinite reverse;
+  transform: rotateY(58deg);
+}
+
+.eva-avatar {
+  flex: 0 0 auto;
+  height: 58px;
+  position: relative;
+  width: 58px;
+}
+
+.eva-avatar-large {
+  height: 250px;
+  margin: 8px auto 0;
+  width: 210px;
+}
+
+.eva-svg {
+  flex: 0 0 auto;
+  height: 76px;
+  overflow: visible;
+  width: 56px;
+}
+
+.eva-svg-large {
+  animation: evaEntrance 1s ease 1.8s both;
+  display: block;
+  height: 310px;
+  margin: 0 auto;
+  width: 220px;
+}
+
+.eva-image {
+  flex: 0 0 auto;
+  height: 70px;
+  object-fit: contain;
+  object-position: center top;
+  width: 80px;
+}
+
+.eva-image-large {
+  animation: evaEntrance 1s ease 1.8s both;
+  display: block;
+  filter: drop-shadow(0 0 26px rgba(34, 211, 238, 0.25));
+  height: min(48svh, 390px);
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center center;
+  width: min(88vw, 540px);
+}
+
+.codemon-svg {
+  display: block;
+  overflow: visible;
+}
+
+.codemon-svg-sm {
+  height: 62px;
+  width: 66px;
+}
+
+.codemon-svg-md {
+  height: 118px;
+  width: 126px;
+}
+
+.codemon-svg-lg {
+  height: 190px;
+  width: 200px;
+}
+
+.eva-head {
+  background: linear-gradient(#ffd5c7, #ffb9a8);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 45% 45% 42% 42%;
+  box-shadow: 0 0 22px rgba(244, 114, 182, 0.35);
+  height: 42%;
+  left: 24%;
+  position: absolute;
+  top: 8%;
+  width: 52%;
+  z-index: 4;
+}
+
+.eva-avatar-large .eva-head {
+  height: 98px;
+  left: 54px;
+  top: 18px;
+  width: 102px;
+}
+
+.eva-hair {
+  background: linear-gradient(160deg, #fde047, #f472b6 58%, #06b6d4);
+  border-radius: 999px;
+  height: 44%;
+  position: absolute;
+  top: 1%;
+  width: 29%;
+  z-index: 2;
+}
+
+.eva-hair-left {
+  left: 13%;
+  transform: rotate(-22deg);
+}
+
+.eva-hair-right {
+  right: 13%;
+  transform: rotate(22deg);
+}
+
+.eva-avatar-large .eva-hair {
+  height: 108px;
+  top: 0;
+  width: 58px;
+}
+
+.eva-bangs {
+  background: linear-gradient(135deg, #fde047, #f472b6);
+  border-radius: 999px 999px 8px 8px;
+  height: 32%;
+  left: 6%;
+  position: absolute;
+  top: -8%;
+  width: 88%;
+}
+
+.eva-eye {
+  background: #07111f;
+  border-radius: 999px;
+  height: 9%;
+  position: absolute;
+  top: 52%;
+  width: 10%;
+}
+
+.eva-eye::after {
+  background: #67e8f9;
+  border-radius: 999px;
+  content: '';
+  height: 38%;
+  left: 18%;
+  position: absolute;
+  top: 16%;
+  width: 38%;
+}
+
+.eva-eye-left {
+  left: 29%;
+}
+
+.eva-eye-right {
+  right: 29%;
+}
+
+.eva-mouth {
+  border-bottom: 2px solid #9f1239;
+  border-radius: 999px;
+  height: 8%;
+  left: 43%;
+  position: absolute;
+  top: 69%;
+  width: 14%;
+}
+
+.eva-cheek {
+  background: rgba(244, 114, 182, 0.46);
+  border-radius: 999px;
+  height: 9%;
+  position: absolute;
+  top: 62%;
+  width: 14%;
+}
+
+.eva-cheek-left {
+  left: 13%;
+}
+
+.eva-cheek-right {
+  right: 13%;
+}
+
+.eva-headset {
+  border: 3px solid #22d3ee;
+  border-bottom-color: transparent;
+  border-radius: 999px 999px 0 0;
+  height: 34%;
+  left: 18%;
+  position: absolute;
+  top: 11%;
+  width: 64%;
+  z-index: 5;
+}
+
+.eva-avatar-large .eva-headset {
+  height: 78px;
+  left: 42px;
+  top: 22px;
+  width: 126px;
+}
+
+.eva-body {
+  background: linear-gradient(145deg, #0f172a, #164e63);
+  border: 2px solid rgba(103, 232, 249, 0.6);
+  border-radius: 16px 16px 10px 10px;
+  bottom: 0;
+  height: 42%;
+  left: 19%;
+  overflow: hidden;
+  position: absolute;
+  width: 62%;
+  z-index: 1;
+}
+
+.eva-avatar-large .eva-body {
+  border-radius: 38px 38px 18px 18px;
+  height: 116px;
+  left: 37px;
+  width: 136px;
+}
+
+.eva-jacket {
+  background: linear-gradient(90deg, transparent 0 35%, #f472b6 36% 47%, #67e8f9 48% 58%, transparent 59%);
+  height: 100%;
+  opacity: 0.9;
+}
+
+.eva-core-pin {
+  background: #67e8f9;
+  border-radius: 999px;
+  box-shadow: 0 0 14px #67e8f9;
+  height: 14%;
+  left: 43%;
+  position: absolute;
+  top: 32%;
+  width: 14%;
+}
+
+.eva-lab-panel {
+  border: 1px solid rgba(103, 232, 249, 0.24);
+  border-radius: 6px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.04), transparent),
+    radial-gradient(circle at 50% 22%, rgba(236, 72, 153, 0.22), transparent 36%),
+    #0f172a;
+  min-height: 330px;
+  overflow: hidden;
+  padding: 18px;
+  position: relative;
+}
+
+.intro-core-focus {
+  align-items: center;
+  background: rgba(2, 6, 23, 0.78);
+  border: 1px solid rgba(103, 232, 249, 0.38);
+  border-radius: 6px;
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  padding: 10px 12px;
+  position: absolute;
+  right: 14px;
+  top: 16px;
+  transform: translateY(10px) scale(0.96);
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+  z-index: 4;
+}
+
+.intro-core-focus-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.intro-core-focus p {
+  color: #cffafe;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.eva-lab-panel::after {
+  background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.7), transparent);
+  bottom: 70px;
+  content: '';
+  height: 1px;
+  left: 12%;
+  position: absolute;
+  width: 76%;
+}
+
+.eva-nameplate {
+  bottom: 16px;
+  left: 16px;
+  position: absolute;
+}
+
+.eva-nameplate p {
+  color: white;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.eva-nameplate span {
+  color: #a5f3fc;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.quest-strip {
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(236, 72, 153, 0.2), rgba(34, 211, 238, 0.12)),
+    #020617;
+  border: 1px solid rgba(236, 72, 153, 0.36);
+  border-radius: 6px;
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.quest-strip span,
+.guide-card span {
+  background: #f9a8d4;
+  border-radius: 4px;
+  color: #020617;
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 3px 7px;
+}
+
+.quest-strip p,
+.guide-card p {
+  color: #e0faff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.guide-card {
+  align-items: center;
+  background: rgba(8, 47, 73, 0.72);
+  border: 1px solid rgba(103, 232, 249, 0.4);
+  border-radius: 6px;
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+}
+
+.guide-focus {
+  box-shadow: 0 0 0 1px rgba(103, 232, 249, 0.22), 0 0 34px rgba(34, 211, 238, 0.12);
+}
+
+.guide-pulse {
+  animation: guidePulse 1.55s ease-in-out infinite;
+  position: relative;
+}
+
+.tutorial-stage {
+  position: relative;
+}
+
+.tutorial-stage::after {
+  animation: arrowBounce 1s ease-in-out infinite;
+  color: #f9a8d4;
+  content: '次はここじゃ';
+  font-size: 13px;
+  font-weight: 900;
+  position: absolute;
+  right: 22px;
+  top: calc(100% - 58px);
+}
+
+.tutorial-step {
+  border: 1px solid rgba(103, 232, 249, 0.14);
+}
+
+.tutorial-step-done {
+  border-color: rgba(190, 242, 100, 0.42);
+  color: #d9f99d;
+}
+
+.tutorial-step-active {
+  animation: guidePulse 1.55s ease-in-out infinite;
+  border-color: rgba(249, 168, 212, 0.6);
+  color: #fce7f3;
+}
+
+.codemon-sprite {
+  height: 118px;
+  position: relative;
+  width: 118px;
+}
+
+.codemon-size-sm {
+  height: 58px;
+  width: 58px;
+}
+
+.codemon-size-lg {
+  height: 180px;
+  width: 180px;
+}
+
+.codemon-shadow {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 999px;
+  bottom: 2%;
+  filter: blur(3px);
+  height: 12%;
+  left: 20%;
+  position: absolute;
+  width: 60%;
+}
+
+.codemon-aura {
+  animation: pulse 2.4s ease-in-out infinite;
+  border-radius: 999px;
+  inset: 10%;
+  opacity: 0.48;
+  position: absolute;
+}
+
+.codemon-body {
+  border: 2px solid rgba(255, 255, 255, 0.68);
+  border-radius: 42% 42% 34% 34%;
+  box-shadow: inset 0 -12px 18px rgba(15, 23, 42, 0.32);
+  height: 58%;
+  left: 22%;
+  position: absolute;
+  top: 22%;
+  width: 56%;
+  z-index: 3;
+}
+
+.codemon-ear {
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  height: 0;
+  position: absolute;
+  top: 12%;
+  width: 0;
+  z-index: 2;
+}
+
+.codemon-size-sm .codemon-ear {
+  border-left-width: 6px;
+  border-right-width: 6px;
+}
+
+.codemon-size-lg .codemon-ear {
+  border-left-width: 18px;
+  border-right-width: 18px;
+}
+
+.codemon-ear-left {
+  left: 24%;
+  transform: rotate(-22deg);
+}
+
+.codemon-ear-right {
+  right: 24%;
+  transform: rotate(22deg);
+}
+
+.codemon-face {
+  display: flex;
+  gap: 22%;
+  left: 28%;
+  position: absolute;
+  top: 38%;
+}
+
+.codemon-face span {
+  background: #020617;
+  border-radius: 999px;
+  height: 8px;
+  width: 8px;
+}
+
+.codemon-size-sm .codemon-face span {
+  height: 4px;
+  width: 4px;
+}
+
+.codemon-size-lg .codemon-face span {
+  height: 12px;
+  width: 12px;
+}
+
+.codemon-core {
+  border-radius: 999px;
+  bottom: 18%;
+  height: 18%;
+  left: 41%;
+  position: absolute;
+  width: 18%;
+}
+
+.codemon-arm,
+.codemon-leg {
+  border-radius: 999px;
+  position: absolute;
+  z-index: 1;
+}
+
+.codemon-arm {
+  height: 36%;
+  top: 38%;
+  width: 14%;
+}
+
+.codemon-arm-left {
+  left: 13%;
+  transform: rotate(28deg);
+}
+
+.codemon-arm-right {
+  right: 13%;
+  transform: rotate(-28deg);
+}
+
+.codemon-leg {
+  bottom: 9%;
+  height: 20%;
+  width: 16%;
+}
+
+.codemon-leg-left {
+  left: 32%;
+}
+
+.codemon-leg-right {
+  right: 32%;
+}
+
+.codemon-variant-1 .codemon-body {
+  border-radius: 52% 38% 42% 30%;
+}
+
+.codemon-variant-2 .codemon-body {
+  border-radius: 36% 54% 34% 44%;
+}
+
+.codemon-variant-3 .codemon-body {
+  border-radius: 46% 46% 22% 22%;
+}
+
+.codemon-ボルト .codemon-body,
+.codemon-ボルト .codemon-arm,
+.codemon-ボルト .codemon-leg {
+  background: linear-gradient(145deg, #67e8f9, #0ea5e9);
+}
+
+.codemon-ヒート .codemon-body,
+.codemon-ヒート .codemon-arm,
+.codemon-ヒート .codemon-leg {
+  background: linear-gradient(145deg, #fb7185, #f97316);
+}
+
+.codemon-フロスト .codemon-body,
+.codemon-フロスト .codemon-arm,
+.codemon-フロスト .codemon-leg {
+  background: linear-gradient(145deg, #e0f2fe, #38bdf8);
+}
+
+.codemon-ブレード .codemon-body,
+.codemon-ブレード .codemon-arm,
+.codemon-ブレード .codemon-leg {
+  background: linear-gradient(145deg, #bef264, #14b8a6);
+}
+
+.codemon-ボルト .codemon-aura,
+.codemon-ボルト .codemon-core {
+  background: #67e8f9;
+  box-shadow: 0 0 24px #67e8f9;
+}
+
+.codemon-ヒート .codemon-aura,
+.codemon-ヒート .codemon-core {
+  background: #fb7185;
+  box-shadow: 0 0 24px #fb7185;
+}
+
+.codemon-フロスト .codemon-aura,
+.codemon-フロスト .codemon-core {
+  background: #bae6fd;
+  box-shadow: 0 0 24px #bae6fd;
+}
+
+.codemon-ブレード .codemon-aura,
+.codemon-ブレード .codemon-core {
+  background: #bef264;
+  box-shadow: 0 0 24px #bef264;
+}
+
+.codemon-ボルト .codemon-ear {
+  border-bottom: 30px solid #67e8f9;
+}
+
+.codemon-ヒート .codemon-ear {
+  border-bottom: 30px solid #fb7185;
+}
+
+.codemon-フロスト .codemon-ear {
+  border-bottom: 30px solid #e0f2fe;
+}
+
+.codemon-ブレード .codemon-ear {
+  border-bottom: 30px solid #bef264;
+}
+
+.codemon-size-sm.codemon-ボルト .codemon-ear,
+.codemon-size-sm.codemon-ヒート .codemon-ear,
+.codemon-size-sm.codemon-フロスト .codemon-ear,
+.codemon-size-sm.codemon-ブレード .codemon-ear {
+  border-bottom-width: 15px;
+}
+
+.codemon-size-lg.codemon-ボルト .codemon-ear,
+.codemon-size-lg.codemon-ヒート .codemon-ear,
+.codemon-size-lg.codemon-フロスト .codemon-ear,
+.codemon-size-lg.codemon-ブレード .codemon-ear {
+  border-bottom-width: 44px;
+}
+
+.error-noise {
+  position: relative;
+  overflow: hidden;
+}
+
+.error-noise::before {
+  animation: noise 0.18s steps(2) infinite;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.14) 0,
+      rgba(255, 255, 255, 0.14) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    rgba(255, 0, 90, 0.08);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+@keyframes noise {
+  from {
+    transform: translateX(-2px);
+  }
+  to {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.intro-cinematic {
+  align-items: stretch;
+  min-height: 100svh;
+  overflow: hidden;
+  padding-top: 28px;
+}
+
+.intro-cinematic::before {
+  animation: labWake 4s ease forwards;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(34, 211, 238, 0.38), transparent 18%),
+    radial-gradient(circle at 50% 58%, rgba(236, 72, 153, 0.2), transparent 26%),
+    #020617;
+  opacity: 0;
+}
+
+.intro-darkness {
+  animation: darknessLift 3.2s ease forwards;
+  background:
+    radial-gradient(circle at 50% 42%, transparent 0 6%, rgba(0, 0, 0, 0.74) 22%, #000 70%),
+    #000;
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: 8;
+}
+
+.intro-scanline {
+  animation: discoverScan 2.8s ease-out forwards;
+  background: linear-gradient(180deg, transparent, rgba(103, 232, 249, 0.74), transparent);
+  filter: blur(1px);
+  height: 90px;
+  left: 0;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  top: -100px;
+  z-index: 9;
+}
+
+.intro-dialog,
+.intro-cinematic .eva-lab-panel {
+  animation: panelAppear 1s ease 1.4s both;
+}
+
+.eva-glow {
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.38), transparent 64%);
+  inset: -22%;
+  position: absolute;
+  z-index: 0;
+}
+
+.eva-avatar-large .eva-glow {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.eva-head {
+  background: linear-gradient(#d9976d, #b86545);
+  border-color: rgba(255, 245, 210, 0.86);
+  box-shadow:
+    0 0 24px rgba(244, 114, 182, 0.48),
+    inset 0 6px 12px rgba(255, 255, 255, 0.18);
+}
+
+.eva-hair {
+  background: linear-gradient(155deg, #fff176 0 35%, #fb7185 58%, #22d3ee 100%);
+  box-shadow: 0 0 18px rgba(251, 113, 133, 0.42);
+}
+
+.eva-hair-back {
+  border-radius: 42% 42% 52% 52%;
+  height: 78%;
+  left: 17%;
+  top: 0;
+  transform: none;
+  width: 66%;
+  z-index: 1;
+}
+
+.eva-avatar-large .eva-hair-back {
+  height: 184px;
+  left: 24px;
+  width: 162px;
+}
+
+.eva-hair-left,
+.eva-hair-right {
+  z-index: 5;
+}
+
+.eva-bangs {
+  background:
+    linear-gradient(112deg, transparent 0 18%, rgba(255, 255, 255, 0.42) 19% 22%, transparent 23%),
+    linear-gradient(135deg, #fff176, #fb7185 64%, #22d3ee);
+  height: 36%;
+}
+
+.eva-eye {
+  background: #111827;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+  height: 11%;
+  width: 12%;
+}
+
+.eva-eye::after {
+  background: #f0f9ff;
+}
+
+.eva-lash {
+  background: #111827;
+  height: 2px;
+  position: absolute;
+  top: 50%;
+  width: 15%;
+  z-index: 5;
+}
+
+.eva-lash-left {
+  left: 20%;
+  transform: rotate(18deg);
+}
+
+.eva-lash-right {
+  right: 20%;
+  transform: rotate(-18deg);
+}
+
+.eva-mouth {
+  border-bottom-color: #831843;
+  border-width: 3px;
+  width: 18%;
+}
+
+.eva-cheek {
+  background: rgba(244, 114, 182, 0.62);
+}
+
+.eva-headset {
+  border-color: #67e8f9;
+  border-bottom-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(103, 232, 249, 0.7));
+}
+
+.eva-earring {
+  border: 2px solid #fde047;
+  border-radius: 999px;
+  height: 9%;
+  position: absolute;
+  top: 42%;
+  width: 9%;
+  z-index: 6;
+}
+
+.eva-earring-left {
+  left: 20%;
+}
+
+.eva-earring-right {
+  right: 20%;
+}
+
+.eva-avatar-large .eva-earring {
+  height: 20px;
+  top: 92px;
+  width: 20px;
+}
+
+.eva-body {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 30%),
+    linear-gradient(145deg, #111827, #164e63 52%, #831843);
+  box-shadow:
+    0 0 28px rgba(34, 211, 238, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.eva-jacket {
+  background:
+    linear-gradient(90deg, transparent 0 20%, #f472b6 21% 34%, transparent 35% 66%, #67e8f9 67% 80%, transparent 81%),
+    repeating-linear-gradient(135deg, transparent 0 8px, rgba(255, 255, 255, 0.12) 9px 10px);
+}
+
+.eva-lab-panel {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05), transparent),
+    radial-gradient(circle at 50% 18%, rgba(251, 113, 133, 0.28), transparent 32%),
+    radial-gradient(circle at 50% 52%, rgba(34, 211, 238, 0.18), transparent 42%),
+    #0f172a;
+}
+
+.codemon-part {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  position: absolute;
+  z-index: 2;
+}
+
+.codemon-body {
+  overflow: hidden;
+}
+
+.codemon-panel {
+  background:
+    linear-gradient(90deg, transparent 0 26%, rgba(255, 255, 255, 0.42) 27% 31%, transparent 32%),
+    rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 4px;
+  height: 24%;
+  left: 23%;
+  position: absolute;
+  top: 14%;
+  width: 54%;
+}
+
+.codemon-design-0 .codemon-body {
+  border-radius: 38% 44% 30% 36%;
+}
+.codemon-design-0 .codemon-part-a,
+.codemon-design-16 .codemon-part-a {
+  border-radius: 6px;
+  height: 42%;
+  left: 8%;
+  top: 28%;
+  width: 14%;
+}
+.codemon-design-0 .codemon-part-b,
+.codemon-design-16 .codemon-part-b {
+  border-radius: 6px;
+  height: 42%;
+  right: 8%;
+  top: 28%;
+  width: 14%;
+}
+.codemon-design-0 .codemon-part-c,
+.codemon-design-16 .codemon-part-c {
+  border-radius: 999px;
+  height: 18%;
+  left: 41%;
+  top: 3%;
+  width: 18%;
+}
+
+.codemon-design-1 .codemon-body,
+.codemon-design-11 .codemon-body {
+  border-radius: 14px 14px 28px 28px;
+}
+.codemon-design-1 .codemon-part-a,
+.codemon-design-11 .codemon-part-a {
+  border-radius: 2px;
+  height: 10%;
+  left: 4%;
+  top: 50%;
+  transform: rotate(-24deg);
+  width: 34%;
+}
+.codemon-design-1 .codemon-part-b,
+.codemon-design-11 .codemon-part-b {
+  border-radius: 2px;
+  height: 10%;
+  right: 4%;
+  top: 50%;
+  transform: rotate(24deg);
+  width: 34%;
+}
+.codemon-design-1 .codemon-part-c,
+.codemon-design-11 .codemon-part-c {
+  border-radius: 4px;
+  height: 16%;
+  left: 27%;
+  top: 9%;
+  width: 46%;
+}
+
+.codemon-design-2 .codemon-body,
+.codemon-design-10 .codemon-body,
+.codemon-design-14 .codemon-body {
+  border-radius: 10px;
+}
+.codemon-design-2 .codemon-part-a,
+.codemon-design-10 .codemon-part-a,
+.codemon-design-14 .codemon-part-a {
+  border-radius: 6px;
+  height: 18%;
+  left: 16%;
+  top: 6%;
+  width: 68%;
+}
+.codemon-design-2 .codemon-part-b,
+.codemon-design-10 .codemon-part-b,
+.codemon-design-14 .codemon-part-b {
+  border-radius: 999px;
+  bottom: 14%;
+  height: 17%;
+  left: 8%;
+  width: 17%;
+}
+.codemon-design-2 .codemon-part-c,
+.codemon-design-10 .codemon-part-c,
+.codemon-design-14 .codemon-part-c {
+  border-radius: 999px;
+  bottom: 14%;
+  height: 17%;
+  right: 8%;
+  width: 17%;
+}
+
+.codemon-design-3 .codemon-body,
+.codemon-design-13 .codemon-body,
+.codemon-design-17 .codemon-body {
+  border-radius: 48% 48% 18px 18px;
+}
+.codemon-design-3 .codemon-part-a,
+.codemon-design-13 .codemon-part-a,
+.codemon-design-17 .codemon-part-a {
+  border-radius: 999px 999px 4px 4px;
+  height: 32%;
+  left: 16%;
+  top: 0;
+  width: 18%;
+}
+.codemon-design-3 .codemon-part-b,
+.codemon-design-13 .codemon-part-b,
+.codemon-design-17 .codemon-part-b {
+  border-radius: 999px 999px 4px 4px;
+  height: 32%;
+  right: 16%;
+  top: 0;
+  width: 18%;
+}
+.codemon-design-3 .codemon-part-c,
+.codemon-design-13 .codemon-part-c,
+.codemon-design-17 .codemon-part-c {
+  border-radius: 999px;
+  height: 18%;
+  left: 41%;
+  top: 74%;
+  width: 18%;
+}
+
+.codemon-design-4 .codemon-body,
+.codemon-design-15 .codemon-body {
+  border-radius: 999px;
+}
+.codemon-design-4 .codemon-part-a,
+.codemon-design-15 .codemon-part-a {
+  border-radius: 999px;
+  height: 24%;
+  left: 0;
+  top: 35%;
+  width: 24%;
+}
+.codemon-design-4 .codemon-part-b,
+.codemon-design-15 .codemon-part-b {
+  border-radius: 999px;
+  height: 24%;
+  right: 0;
+  top: 35%;
+  width: 24%;
+}
+.codemon-design-4 .codemon-part-c,
+.codemon-design-15 .codemon-part-c {
+  border-radius: 2px;
+  height: 6%;
+  left: 14%;
+  top: 44%;
+  width: 72%;
+}
+
+.codemon-design-5 .codemon-body {
+  border-radius: 12px 12px 24px 24px;
+}
+.codemon-design-5 .codemon-part-a {
+  border-radius: 4px;
+  height: 10%;
+  left: 24%;
+  top: 3%;
+  width: 52%;
+}
+.codemon-design-5 .codemon-part-b {
+  border-radius: 999px;
+  height: 16%;
+  left: 10%;
+  top: 34%;
+  width: 16%;
+}
+.codemon-design-5 .codemon-part-c {
+  border-radius: 999px;
+  height: 16%;
+  right: 10%;
+  top: 34%;
+  width: 16%;
+}
+
+.codemon-design-6 .codemon-body {
+  border-radius: 28px;
+}
+.codemon-design-6 .codemon-part-a {
+  border-radius: 999px;
+  height: 62%;
+  left: 7%;
+  top: 20%;
+  width: 18%;
+}
+.codemon-design-6 .codemon-part-b {
+  border-radius: 999px;
+  height: 62%;
+  right: 7%;
+  top: 20%;
+  width: 18%;
+}
+.codemon-design-6 .codemon-part-c {
+  border-radius: 999px 999px 4px 4px;
+  height: 22%;
+  left: 38%;
+  top: 0;
+  width: 24%;
+}
+
+.codemon-design-7 .codemon-body {
+  border-radius: 999px 999px 24px 24px;
+}
+.codemon-design-7 .codemon-part-a {
+  border-radius: 999px;
+  height: 6%;
+  left: -2%;
+  top: 38%;
+  transform: rotate(-18deg);
+  width: 42%;
+}
+.codemon-design-7 .codemon-part-b {
+  border-radius: 999px;
+  height: 6%;
+  right: -2%;
+  top: 38%;
+  transform: rotate(18deg);
+  width: 42%;
+}
+.codemon-design-7 .codemon-part-c {
+  border-radius: 999px;
+  height: 6%;
+  left: 22%;
+  top: 16%;
+  transform: rotate(90deg);
+  width: 56%;
+}
+
+.codemon-design-8 .codemon-body,
+.codemon-design-12 .codemon-body {
+  border-radius: 18px;
+}
+.codemon-design-8 .codemon-part-a,
+.codemon-design-12 .codemon-part-a {
+  border-radius: 4px;
+  height: 14%;
+  left: 34%;
+  top: 0;
+  width: 32%;
+}
+.codemon-design-8 .codemon-part-b,
+.codemon-design-12 .codemon-part-b {
+  border-radius: 3px;
+  height: 52%;
+  left: 4%;
+  top: 30%;
+  width: 10%;
+}
+.codemon-design-8 .codemon-part-c,
+.codemon-design-12 .codemon-part-c {
+  border-radius: 3px;
+  height: 52%;
+  right: 4%;
+  top: 30%;
+  width: 10%;
+}
+
+.codemon-design-9 .codemon-body {
+  border-radius: 999px 32px 32px 999px;
+}
+.codemon-design-9 .codemon-part-a {
+  border-radius: 999px;
+  height: 20%;
+  left: 2%;
+  top: 32%;
+  width: 30%;
+}
+.codemon-design-9 .codemon-part-b {
+  border-radius: 4px;
+  height: 42%;
+  right: 1%;
+  top: 29%;
+  width: 15%;
+}
+.codemon-design-9 .codemon-part-c {
+  border-radius: 999px;
+  height: 12%;
+  left: 28%;
+  top: 8%;
+  width: 44%;
+}
+
+.codemon-design-18 .codemon-body {
+  border-radius: 18px 18px 8px 8px;
+}
+.codemon-design-18 .codemon-part-a {
+  border-radius: 3px;
+  bottom: 6%;
+  height: 14%;
+  left: 8%;
+  width: 84%;
+}
+.codemon-design-18 .codemon-part-b {
+  border-radius: 999px;
+  bottom: 0;
+  height: 18%;
+  left: 18%;
+  width: 18%;
+}
+.codemon-design-18 .codemon-part-c {
+  border-radius: 999px;
+  bottom: 0;
+  height: 18%;
+  right: 18%;
+  width: 18%;
+}
+
+.codemon-design-19 .codemon-body {
+  border-radius: 999px 22px 22px 999px;
+}
+.codemon-design-19 .codemon-part-a {
+  border-left: 24px solid rgba(255, 255, 255, 0.72);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-right: 0;
+  height: 0;
+  right: 1%;
+  top: 40%;
+  width: 0;
+}
+.codemon-design-19 .codemon-part-b {
+  border-radius: 999px;
+  height: 22%;
+  left: 6%;
+  top: 39%;
+  width: 22%;
+}
+.codemon-design-19 .codemon-part-c {
+  border-radius: 2px;
+  height: 9%;
+  left: 24%;
+  top: 46%;
+  width: 56%;
+}
+
+.codemon-design-20 .codemon-body {
+  background: linear-gradient(145deg, #111827, #7f1d1d);
+  border-color: rgba(248, 113, 113, 0.9);
+  border-radius: 4px 22px 8px 26px;
+  filter: drop-shadow(0 0 12px rgba(248, 113, 113, 0.8));
+}
+.codemon-design-20 .codemon-part-a,
+.codemon-design-20 .codemon-part-b,
+.codemon-design-20 .codemon-part-c {
+  background: #0f172a;
+  border-color: rgba(248, 113, 113, 0.8);
+}
+.codemon-design-20 .codemon-part-a {
+  height: 54%;
+  left: 6%;
+  top: 28%;
+  transform: rotate(-12deg);
+  width: 12%;
+}
+.codemon-design-20 .codemon-part-b {
+  height: 54%;
+  right: 6%;
+  top: 22%;
+  transform: rotate(12deg);
+  width: 12%;
+}
+.codemon-design-20 .codemon-part-c {
+  height: 8%;
+  left: 18%;
+  top: 8%;
+  width: 64%;
+}
+
+.codemon-ボルト .codemon-part {
+  background: linear-gradient(145deg, #67e8f9, #0284c7);
+}
+.codemon-ヒート .codemon-part {
+  background: linear-gradient(145deg, #fb7185, #ea580c);
+}
+.codemon-フロスト .codemon-part {
+  background: linear-gradient(145deg, #e0f2fe, #0ea5e9);
+}
+.codemon-ブレード .codemon-part {
+  background: linear-gradient(145deg, #bef264, #0f766e);
+}
+
+@keyframes darknessLift {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes discoverScan {
+  0% {
+    opacity: 0;
+    top: -100px;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    top: 82vh;
+  }
+}
+
+@keyframes panelAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes labWake {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes evaEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes guidePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.5), 0 0 18px rgba(34, 211, 238, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(236, 72, 153, 0.12), 0 0 28px rgba(236, 72, 153, 0.3);
+  }
+}
+
+@keyframes arrowBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Native-app style viewport rules: only the list view scrolls. */
+.intro-cinematic {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.eva-lab-panel {
+  min-height: 0;
+}
+
+.tutorial-stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+@media (max-width: 640px) {
+  .app-shell > header {
+    padding-bottom: 8px;
+    padding-top: 8px;
+  }
+
+  .app-shell > section {
+    padding-bottom: 10px;
+    padding-top: 10px;
+  }
+
+  .intro-cinematic {
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-bottom: 12px;
+    padding-top: 12px;
+  }
+
+  .intro-dialog {
+    align-self: end;
+  }
+
+  .intro-dialog p {
+    min-height: 0;
+  }
+
+  .eva-lab-panel {
+    padding: 8px;
+  }
+
+  .eva-image-large {
+    height: min(42svh, 320px);
+    width: min(92vw, 430px);
+  }
+
+  .intro-core-focus {
+    padding: 6px 8px;
+    right: 8px;
+    top: 8px;
+  }
+
+  .intro-core-focus .core-display-compact {
+    height: 88px;
+    width: 88px;
+  }
+
+  .intro-core-focus .core-display-compact::before {
+    height: 44px;
+    width: 44px;
+  }
+
+  .intro-core-focus p {
+    font-size: 11px;
+  }
+
+  .codemon-svg-lg {
+    height: 138px;
+    width: 150px;
+  }
+
+  .tutorial-stage .codemon-svg-lg {
+    height: 116px;
+    width: 130px;
+  }
+
+  .tutorial-stage ol {
+    gap: 6px;
+  }
+
+  .tutorial-stage li {
+    padding: 8px;
+  }
+}
